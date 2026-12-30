@@ -1,16 +1,6 @@
 {
-"updated": "2026-12-30 13:37",
+"updated": "2026-12-30 14:11",
 "movies": [
-[
-"The Odyssey",
-"오디세이",
-2026,
-"The Odyssey (2026 film)",
-"Ludwig Göransson",
-"Sirens",
-"CN",
-"2026-07-06"
-],
 [
 "Spider-Man: Brand New Day",
 "스파이더맨: 브랜드 뉴 데이",
@@ -20,6 +10,16 @@
 "Web Letter Days (from \"Spider-Man: Brand New Day\" Soundtrack)",
 "CN",
 "2026-07-29"
+],
+[
+"The Odyssey",
+"오디세이",
+2026,
+"The Odyssey (2026 film)",
+"Ludwig Göransson",
+"Sirens",
+"CN",
+"2026-07-06"
 ],
 [
 "Avengers: Doomsday",
@@ -32,64 +32,34 @@
 "2026-12-14"
 ],
 [
-"Project Hail Mary",
-"프로젝트 헤일메리",
+"Toy Story 5",
+"토이 스토리 5",
 2026,
-"Project Hail Mary (film)",
-"Daniel Pemberton",
-"Ryland Grace, Cognition Assessment (from \"Project Hail Mary\")",
-"CN",
-"2026-03-18"
+"Toy Story 5",
+"Taylor Swift",
+"I Knew It, I Knew You",
+"WN",
+"2026-06-09"
 ],
 [
 "Michael",
 "마이클",
-2026,
+2025,
 "Michael (2026 film)",
 "Michael Jackson",
 "Human Nature",
 "WN",
-"2026-04-10"
+"2025-10-03"
 ],
 [
-"Backrooms",
-"백룸",
+"The Super Mario Galaxy Movie",
+"슈퍼 마리오 갤럭시",
 2026,
-"Backrooms (film)",
-"Kane Parsons & Edo Van Breemen",
-"Handprint",
-"CO",
-"2026-05-07"
-],
-[
-"Dune: Part Three",
-"듄: 파트 3",
-2026,
-"Dune: Part Three",
-"Timothée Chalamet & Hans Zimmer",
-"Desert Chant (from \"Dune: Part Three\")",
-"CN",
-"2026-12-02"
-],
-[
-"Disclosure Day",
-"디스클로저 데이",
-2026,
-"Disclosure Day",
-"John Williams",
-"listen…",
-"CO",
-"2026-06-10"
-],
-[
-"Supergirl",
-"슈퍼걸: 우먼 오브 투모로우",
-2026,
-"Supergirl (2026 film)",
-"Claudia Sarne",
-"Supergirl",
-"CN",
-"2026-06-22"
+"The Super Mario Galaxy Movie",
+"Brian Tyler",
+"Super Mario Brothers Prelude",
+"WN",
+"2026-04-01"
 ],
 [
 "The Devil Wears Prada 2",
@@ -102,14 +72,64 @@
 "2026-04-20"
 ],
 [
-"Wuthering Heights",
-"폭풍의 언덕",
+"Project Hail Mary",
+"프로젝트 헤일메리",
 2026,
-"Wuthering Heights (2026 film)",
-"Anthony Willis",
-"I Will Wait for You (from \"Wuthering Heights\" Original Motion Picture Score)",
-"CO",
-"2026-02-12"
+"Project Hail Mary (film)",
+"Daniel Pemberton",
+"Ryland Grace, Cognition Assessment (from \"Project Hail Mary\")",
+"CN",
+"2026-03-18"
+],
+[
+"Pegasus 3",
+"Pegasus 3",
+2026,
+"Pegasus 3 (film)",
+"Roc Chen",
+"Fascination Dreams (Song in Motion Picture Pegasus 3)",
+"WN",
+"2026-02-17"
+],
+[
+"Avatar: Fire and Ash",
+"아바타: 불과 재",
+2025,
+"Avatar: Fire and Ash",
+"Miley Cyrus",
+"Dream As One",
+"CN",
+"2025-12-01"
+],
+[
+"Once We Were Us",
+"만약에 우리",
+2025,
+"Once We Were Us",
+"JUKJAE",
+"By Your Side (Once We Were Us X JUKJAE)",
+"WN",
+"2025-12-31"
+],
+[
+"The King's Warden",
+"왕과 사는 남자",
+2026,
+"The King's Warden",
+"Dalpalan",
+"Should I scream?",
+"WO",
+"2026-02-04"
+],
+[
+"Moana",
+"모아나",
+2026,
+"Moana (2026 film)",
+"Catherine Laga'aia",
+"How Far I'll Go",
+"CN",
+"2026-07-08"
 ],
 [
 "Hope",
@@ -122,14 +142,14 @@
 "2026-05-17"
 ],
 [
-"The King's Warden",
-"왕과 사는 남자",
+"The Intern",
+"인턴",
 2026,
-"The King's Warden",
-"Dalpalan",
-"Should I scream?",
+"The Intern (2026 film)",
+"Leith Stevens & Stu Phillips",
+"I'm Inhibited",
 "WO",
-"2026-02-04"
+"2026-09-16"
 ]
 ]
 }
