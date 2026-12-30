@@ -929,7 +929,7 @@ CNS:[["블레이저",["막스마라","마라카스 자켓 - 그레이",835990,0,
 ["향수",["메종 마르지엘라 퍼퓸","레플리카 바이 더 파이어플레이스 EDT 30ML",110300,386,2027865,"20210713|_17933479890450_500.jpg"],["에스더블유나인틴","SW19 Midnight 오 드 퍼퓸 12ml",35000,351,4633803,"20241125|_17339053529610_500.jpg"],["플르부아","오 드 퍼퓸 30mL (6종 중 택1)",30100,226,4733544,"20250121|_17887479252233_500.jpg"]]]
 };
 const prodImg=(no,im)=>/^https?:/.test(im)?im:(([d,s])=>`https://image.msscdn.net/images/goods_img/${d}/${no}/${no}${s}`)(im.split('|'));
-const P=x=>x&&{b:x[0],n:x[1],p:x[2],rv:x[3],url:'https://www.musinsa.com/products/'+x[4],img:prodImg(x[4],x[5])};
+const P=x=>x&&(x.ov?{b:x[0],n:x[1],p:x[2],rv:0,url:x.ov.url,img:x.ov.img}:{b:x[0],n:x[1],p:x[2],rv:x[3],url:'https://www.musinsa.com/products/'+x[4],img:prodImg(x[4],x[5])});
 const won=n=>'₩'+Number(n).toLocaleString('ko-KR');
 
 
@@ -1324,7 +1324,7 @@ const extOf=c=>(EXT[c.n]||EXT[baseName(c)]||[]).map(([b,n,ck,p,src,o,k,d,f,im])=
     d:d&&{b:d[0],n:d[1],p:d[2],url:'https://www.musinsa.com/products/'+d[3],img:wImg(d[4])}}}).map(x=>{if(!x.img){const m=IMGFIX.M[x.b+'|'+x.n];if(m){x.img=wImg(m[4]);x.ref=1;x.d=x.d||{b:m[0],n:m[1],p:m[2],url:'https://www.musinsa.com/products/'+m[3],img:wImg(m[4])}}}return x});
 const frcOf=c=>frOf(FRC[c.n]||FRC[baseName(c)]).map(x=>({fc:1,who:c,b:'FRUITS',n:x.t,p:x.p,img:x.img,url:x.url,cat:LANG==='ko'?'빈티지':'Vintage'}));
 const allOf=c=>{const e=extOf(c),w=wornOf(c);return e.filter(x=>x.img).concat(w,frcOf(c),e.filter(x=>!x.img),iconicOf(c))};
-const countOf=c=>(EXT[c.n]||EXT[baseName(c)]||[]).length+(FRC[c.n]||FRC[baseName(c)]||[]).length+(WORN[c.n]||WORN[baseName(c)]||[]).length+(ICONIC[c.n]||[]).length;
+const countOf=c=>((window.__cn&&window.__cn[c.n])||[]).length+(EXT[c.n]||EXT[baseName(c)]||[]).length+(FRC[c.n]||FRC[baseName(c)]||[]).length+(WORN[c.n]||WORN[baseName(c)]||[]).length+(ICONIC[c.n]||[]).length;
 
 /* ===== living honeycomb: celeb in the middle, rings of real items, fisheye on hover ===== */
 function hive(c,items){
@@ -1417,7 +1417,11 @@ let SPA=[],SPA_UP='',DPOOL=null;
 const SPA_READY=(async()=>{if(!/^https?:/.test(location.protocol))return;try{const d=await fetch('spa.json?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);if(!d||!Array.isArray(d.items))return;SPA_UP=d.updated||'';
   const IM=(s,im,u)=>{if(!im)return '';if(/^https?:/.test(im))return im;const b=d.img[s];if(s==='Z')return b+im+(/\.jpg/.test(im)?'':'/'+im.split('/').pop()+'.jpg')+'?w=480';const q=im.split('|');if(q.length===2){if(s==='U')return b+'UQ/ST3/kr/imagesgoods/'+q[0]+'/item/krgoods_'+q[1]+'_'+q[0]+'_3x4.jpg';if(s==='M')return b+q[0]+'/'+u+'/'+u+'_'+q[1]+'_500.jpg'}return b+im};
   SPA=d.items.map(([s,b,n,p,im,u,col,g,cat])=>({spa:1,sp:s,b,n,p,col,g,cat,img:IM(s,im,u),url:d.url[s].replace('{}',u)})).filter(x=>x.p>0&&x.img);DPOOL=null}catch(e){}})();
-let CNEWS={},CNEWS_UP='';const CNEWS_READY=(async()=>{if(!/^https?:/.test(location.protocol))return;try{const d=await fetch('celebs.json?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);if(d&&d.items){CNEWS=d.items;CNEWS_UP=d.updated||''}}catch(e){}})();
+let CNEWS={},CNEWS_UP='';const CNEWS_READY=(async()=>{if(!/^https?:/.test(location.protocol))return;try{const d=await fetch('celebs.json?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);if(d&&d.items){CNEWS=d.items;CNEWS_UP=d.updated||'';window.__cn=CNEWS}}catch(e){}})();
+/* 매주 검수 때 고치는 데이터: celebs_extra.json(셀럽 추가), originals.json(유형별 원본 아이템 교체) */
+const EXTRA_READY=(async()=>{if(!/^https?:/.test(location.protocol))return;try{const [ce,og]=await Promise.all(['celebs_extra.json','originals.json'].map(f=>fetch(f+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)));
+  if(Array.isArray(ce))ce.forEach(r=>{const [n,e,t,dk,de,al]=r||[];if(!n||!TYPES[t]||CELEB_DB.some(c=>c.n===n))return;CELEB_DB.push({n,e:e||n,t,g:t.slice(0,2),d:{ko:dk||'',en:de||''},al:al||''})});
+  if(og&&typeof og==='object')Object.entries(og).forEach(([code,m])=>{const sl=PROD[code];if(!sl||!m)return;Object.entries(m).forEach(([i,v])=>{const s=sl[+i];if(!s||!Array.isArray(v)||!v[0]||!v[3])return;const a=[v[0],v[1],+v[2]||0,0,null,null];a.ov={url:v[3],img:v[4]||''};s[1]=a})})}catch(e){}})();
 const newsOf=c=>(CNEWS[c.n]||CNEWS[baseName(c)]||[]).map(([b,n,ck,src,dt,t,so])=>{const x={x:1,nw:1,who:c,b,n,ck,cat:(EXT_CAT[ck]||['아이템','Item'])[LANG==='ko'?0:1],p:0,src,url:src,img:'',date:dt,title:t,so};const dp=dupesOf(x,1)[0];if(dp){x.img=dp.img;x.dref=1}return x});
 const dPool=()=>{if(DPOOL)return DPOOL;const out=[],seen=new Set();const add=(x,kind)=>{const id=x.url,id2=(x.b||'')+'|'+kNorm(x.n);if(!id||seen.has(id)||seen.has(id2))return;seen.add(id);seen.add(id2);const t=(x.n||'')+' '+(x.col||'');if(K_SKIP.test(x.n||''))return;x._f=x._f||headKind(x.n)||(x.sp==='U'?null:headKind(x.cat));if(!x._f)return;const cg=x.sp==='U'?'':catGrp(x.cat),SG=['shoes','bag','perfume','acc'];if(cg&&cg!==x._f[3]&&(SG.includes(cg)||SG.includes(x._f[3])))return;x._a=attrsOf(t);x._k=kind;out.push(x)};
   SPA.forEach(x=>add(x,'spa'));
