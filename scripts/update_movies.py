@@ -110,6 +110,41 @@ def find_ost(en, ko, korean, year):
                 return h["artistName"], h["trackName"]
     return None
 
+def peak_views(wiki_host, title):
+    """최근 1년 중 가장 많이 본 달의 위키백과 조회수 (유명한 정도)"""
+    if not title:
+        return 0
+    start = (TODAY - datetime.timedelta(days=365)).strftime("%Y%m01")
+    end = TODAY.strftime("%Y%m%d")
+    url = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/%s/all-access/user/%s/monthly/%s00/%s00"
+           % (wiki_host, requests.utils.quote(title.replace(" ", "_"), safe=""), start, end))
+    try:
+        r = requests.get(url, headers=UA, timeout=20)
+        return max([i["views"] for i in r.json().get("items", [])] or [0])
+    except Exception:
+        return 0
+
+def ko_title(wiki):
+    try:
+        r = requests.get("https://www.wikidata.org/w/api.php", headers=UA, timeout=20,
+                         params={"action": "wbgetentities", "sites": "enwiki", "titles": wiki,
+                                 "props": "sitelinks", "format": "json"})
+        for e in r.json().get("entities", {}).values():
+            return e.get("sitelinks", {}).get("kowiki", {}).get("title")
+    except Exception:
+        return None
+
+# 한국 사람들도 다 아는 영화만: 영어 위키 한 달 500만 회 이상, 또는 한국어 위키 한 달 8000회 이상
+EN_MIN, KO_MIN = 5_000_000, 8_000
+
+def famous(f):
+    en = peak_views("en.wikipedia", f["wiki"])
+    if en >= EN_MIN:
+        return True
+    ko = peak_views("ko.wikipedia", ko_title(f["wiki"]))
+    print(f"     조회수 en {en:,} / ko {ko:,}")
+    return ko >= KO_MIN
+
 def main():
     try:
         old = json.load(open("movies.json", encoding="utf-8"))
@@ -126,6 +161,9 @@ def main():
         if k in seen:
             continue
         seen.add(k)
+        if not famous(f):
+            print("skip (덜 유명함):", f["ko"], "/", f["en"])
+            continue
         ost = find_ost(f["en"], f["ko"], f["kr"], int(f["first"][:4]))
         if not ost:
             print("skip (OST 없음):", f["ko"], "/", f["en"])
