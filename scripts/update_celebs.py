@@ -70,6 +70,15 @@ def celebs():
     for ko, en, t, grp in CELEB_ROW.findall(s[i:j]):
         g = re.findall(r"[가-힣]{2,}", grp or "")
         out.append((ko, en, g[0] if g else ""))
+    # 매주 검수 때 추가하는 셀럽
+    try:
+        names = {o[0] for o in out}
+        for r in json.load(open("celebs_extra.json", encoding="utf-8")):
+            if r and r[0] not in names:
+                g = re.findall(r"[가-힣]{2,}", (r[5] if len(r) > 5 else "") or "")
+                out.append((r[0], r[1] if len(r) > 1 else r[0], g[0] if g else ""))
+    except Exception as e:
+        print("celebs_extra.json 못 읽음:", e)
     return out
 
 
@@ -98,8 +107,13 @@ def news(q):
     return []
 
 
+def name_in(title, name):
+    # "진"이 "사진" 안에서 잡히지 않게: 이름 앞뒤가 다른 글자가 아니어야 해요(조사는 허용)
+    return re.search(r"(?<![가-힣A-Za-z])" + re.escape(name) + r"(?=$|[^가-힣A-Za-z]|이|가|은|는|의|도|와|과|을|를|로|에|까지|처럼)", title) is not None
+
+
 def parse(title, name):
-    if name not in title:
+    if not name_in(title, name):
         return None
     brands = [n for re_, n in BRANDS if re_.search(title)]
     if not brands:
