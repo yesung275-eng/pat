@@ -366,6 +366,7 @@ body.sheet-on #scrim{opacity:1;pointer-events:auto}body.sheet-on #sheet{transfor
 .price{font-weight:500;font-size:16px}
 .viewbtn{margin-top:8px;padding:9px 18px;border-radius:999px;background:var(--fg);color:var(--ink);font-size:13px}
 .sh-h{font-size:12px;color:var(--mute);margin-top:4px}
+.sh-d .why{font-size:11px;color:#6b7a8f;max-width:156px;line-height:1.35}.bs-tag{font-style:normal;font-size:10px;font-weight:600;padding:1px 6px;border-radius:8px;background:#eef1f5;color:#556;vertical-align:1px}
 .sh-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}
 .sh-d{flex:0 0 156px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;text-decoration:none}
 .sh-d b{font-size:12.5px;font-weight:400;max-width:156px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1311,7 +1312,7 @@ Object.assign(UI,{
  srcArticle:{ko:'착용 기사 보기',en:'See the article'},kreamNear:{ko:'지금 살 수 있는 가장 가까운 상품',en:'Closest you can buy now'},photoNote:{ko:'사진은 판매처의 가장 가까운 상품이에요',en:'Photo: closest product on sale'},
  musinsaSame:{ko:'무신사 같은 브랜드 상품',en:'Same brand on Musinsa'},onKream:{ko:'KREAM에서 검색',en:'Search KREAM'},onMusinsa:{ko:'무신사에서 비슷한 상품 찾기',en:'Find similar on Musinsa'},
  extSrc:{ko:'패션 매거진·뉴스 기사에서 본인이 착용했다고 보도된 아이템이에요. 상품 사진은 KREAM·무신사의 가장 가까운 상품이고, 착용 사진은 기사 링크에서 볼 수 있어요.',en:'Items fashion magazines or news reported this person wearing. Product photos are the closest listings on KREAM or Musinsa; see the article for the worn look.'},
- resultStep:{ko:'결과',en:'Result'},moodPick:{ko:'이 무드 추천템 (무신사)',en:'Picks for this mood (Musinsa)'},frPick:{ko:'이 무드 빈티지 (후르츠패밀리)',en:'Vintage for this mood (Fruits Family)'},cSearch:{ko:'셀럽 이름으로 찾기',en:'Search a celeb'},cNone:{ko:'아직 목록에 없는 사람이에요. 아래에서 바로 찾아볼 수 있어요.',en:'Not in our list yet. Try these:'},cFruits:{ko:'후르츠에서 착용 매물 찾기',en:'Worn items on Fruits'},tabScent:{ko:'향',en:'Scent'},dupeMany:{ko:'똑같은 종류 · 더 저렴한 비슷한 아이템',en:'Same kind, cheaper look-alikes'},spaRow:{ko:'SPA 브랜드에서 찾아보기',en:'Look on SPA brands'},perfT:{ko:'나에게 어울리는 향',en:'Your scent'},perfIcon:{ko:'시그니처 향수',en:'Signature perfumes'},perfBuy:{ko:'지금 살 수 있는 향수',en:'Perfumes you can buy now'},perfNote:{ko:'노트는 브랜드 공식 소개를 요약했어요. 가격은 2026년 11월 16일 무신사 기준이에요.',en:'Notes summarized from brand descriptions. Prices from Musinsa as of Nov 16, 2026.'},spaSec:{ko:'SPA 브랜드 비슷한 아이템',en:'SPA-brand look-alikes'},bsRow:{ko:'인스타 보세샵에서 비슷한 옷',en:'Similar from Instagram boutiques'},bsSec:{ko:'인스타 보세샵',en:'Instagram boutiques'},bsNote:{ko:'인스타그램 보세샵의 자체 쇼핑몰 상품이에요. 가격은 2026년 11월 16일 기준이에요.',en:'From Instagram boutiques’ own web stores. Prices as of Nov 16, 2026.'},fruitsRow:{ko:'후르츠 빈티지 매물 (같은 브랜드)',en:'Vintage on Fruits Family (same brand)'},fcTag:{ko:'판매자 표기 · 셀럽 착용',en:'Seller says: worn by celeb'},fcShort:{ko:'판매자 표기',en:'seller claim'},fcExplain:{ko:'FRUITS 표시는 후르츠패밀리 판매자가 "셀럽 착용"이라고 적은 중고 매물이에요. 판매자 주장이라 100% 확인된 건 아니에요.',en:'FRUITS items are Fruits Family listings whose sellers say a celeb wore that piece. It is the seller’s claim, not verified.'},fcNote:{ko:'중고 1점 상품이라 팔렸을 수 있어요',en:'One-off listing, may be sold'}
+ resultStep:{ko:'결과',en:'Result'},moodPick:{ko:'이 무드 추천템 (무신사)',en:'Picks for this mood (Musinsa)'},frPick:{ko:'이 무드 빈티지 (후르츠패밀리)',en:'Vintage for this mood (Fruits Family)'},cSearch:{ko:'셀럽 이름으로 찾기',en:'Search a celeb'},cNone:{ko:'아직 목록에 없는 사람이에요. 아래에서 바로 찾아볼 수 있어요.',en:'Not in our list yet. Try these:'},cFruits:{ko:'후르츠에서 착용 매물 찾기',en:'Worn items on Fruits'},tabScent:{ko:'향',en:'Scent'},dupeMany:{ko:'듀프 · ZARA·UNIQLO·SPA·보세에서 찾은 닮은 아이템',en:'Dupes from ZARA, UNIQLO, SPA brands & boutiques'},spaRow:{ko:'SPA 브랜드에서 찾아보기',en:'Look on SPA brands'},perfT:{ko:'나에게 어울리는 향',en:'Your scent'},perfIcon:{ko:'시그니처 향수',en:'Signature perfumes'},perfBuy:{ko:'지금 살 수 있는 향수',en:'Perfumes you can buy now'},perfNote:{ko:'노트는 브랜드 공식 소개를 요약했어요. 가격은 2026년 11월 16일 무신사 기준이에요.',en:'Notes summarized from brand descriptions. Prices from Musinsa as of Nov 16, 2026.'},spaSec:{ko:'SPA 브랜드 비슷한 아이템',en:'SPA-brand look-alikes'},bsRow:{ko:'인스타 보세샵에서 비슷한 옷',en:'Similar from Instagram boutiques'},bsSec:{ko:'인스타 보세샵',en:'Instagram boutiques'},bsNote:{ko:'인스타그램 보세샵의 자체 쇼핑몰 상품이에요. 가격은 2026년 11월 16일 기준이에요.',en:'From Instagram boutiques’ own web stores. Prices as of Nov 16, 2026.'},fruitsRow:{ko:'후르츠 빈티지 매물 (같은 브랜드)',en:'Vintage on Fruits Family (same brand)'},fcTag:{ko:'판매자 표기 · 셀럽 착용',en:'Seller says: worn by celeb'},fcShort:{ko:'판매자 표기',en:'seller claim'},fcExplain:{ko:'FRUITS 표시는 후르츠패밀리 판매자가 "셀럽 착용"이라고 적은 중고 매물이에요. 판매자 주장이라 100% 확인된 건 아니에요.',en:'FRUITS items are Fruits Family listings whose sellers say a celeb wore that piece. It is the seller’s claim, not verified.'},fcNote:{ko:'중고 1점 상품이라 팔렸을 수 있어요',en:'One-off listing, may be sold'}
 });
 const EXT_CAT={bag:['가방','Bag'],acc:['소품','Accessory'],eyewear:['아이웨어','Eyewear'],outer:['아우터','Outerwear'],hat:['모자','Hat'],top:['상의','Top'],shoes:['신발','Shoes'],pants:['팬츠','Pants'],ring:['반지','Ring'],knit:['니트','Knit'],dress:['드레스','Dress'],skirt:['스커트','Skirt'],hood:['후드','Hoodie'],cardigan:['가디건','Cardigan'],bracelet:['팔찌','Bracelet'],watch:['시계','Watch'],shirt:['셔츠','Shirt'],down:['다운','Down'],boots:['부츠','Boots'],coat:['코트','Coat'],vest:['베스트','Vest'],perfume:['향수','Perfume']};
 const FI='https://image.production.fruitsfamily.com/public/product/resized%40width620/',FU='https://fruitsfamily.com/product/';
@@ -1378,18 +1379,62 @@ const SPA_RE=/^(스파오|탑텐|미쏘|에잇세컨즈|지오다노|무신사 �
 const KIND_NEED=/플란넬|flannel|리넨|린넨|linen|치노|chino|트러커|trucker|옥스포드|oxford|케이블|cable|발레리나|발레|플랫|메리제인|백팩|backpack|사첼|파우치|pouch|클러치|토트|tote|크로스백|숄더백|호보|버킷백|티셔츠|t-?shirt|폴로|polo|후디|hoodie|바람막이|윈드|카고|cargo|첼시|로퍼|loafer|워커|더비|스니커즈|러닝|트레일|가디건|cardigan|카디건|원피스|드레스|스커트|블라우스|레더|가죽|트렌치|무스탕|패딩|다운|플리스|후리스|조거|와이드|부츠컷|플레어|스트레이트|목걸이|반지|귀걸이|팔찌|시계|watch|선글라스|비니|볼캡|버킷햇|스카프|머플러|벨트/g;
 const DUP_STOP=/^(the|and|with|for|여성|남성|우먼|우먼즈|공용|유니섹스|베이직|스탠다드|에센셜|클래식|오버핏|레귤러|세미|컬러|color|블랙|화이트|그레이|네이비|black|white|gray|navy|베이지|브라운|카키|아이보리|\d+.*)$/i;
 const toks=t=>[...new Set(String(t||'').replace(/\([^)]*\)|\[[^\]]*\]/g,' ').toLowerCase().split(/[^a-z0-9가-힣]+/).filter(w=>w.length>=2&&!DUP_STOP.test(w)))];
-const dupesOf=(x,k)=>{const fc=x.cat?fineOf(x.cat):null;const f=fc||kindOf(x);if(!f)return [];const d=descOf((x.n||'')+' '+(x.cat||''),f);const keys=[];
-  if(d.length>1)keys.push(d.slice(0,2).join(' ')+' '+f[1]);d.forEach(w=>keys.push(w+' '+f[1]));keys.push(f[1]);Object.keys(DUP).forEach(kk=>{if(kk.endsWith(' '+f[1])&&!keys.includes(kk))keys.push(kk)});
-  const src=toks((x.n||'')+' '+(x.cat||'')),dset=d.map(w=>w.toLowerCase());const need=((x.n||'')+' '+(x.cat||'')).toLowerCase().match(KIND_NEED)||[];
-  const out=[],seen=new Set([x.b]),cap=!x.p?Infinity:x.p>=100000?x.p*0.85:x.p*1.1;
-  for(const key of keys)for(const r of (DUP[key]||[])){if(seen.has(r[0])||r[2]>=cap)continue;if(f[2]&&!f[2].test(r[1]))continue;
-    const ct=toks(r[1]);let sc=0;src.forEach(w=>{if(ct.some(c=>c===w||(w.length>=3&&c.includes(w))))sc+=2});if(need.length&&!need.some(w=>r[1].toLowerCase().includes(w)))continue;dset.forEach(w=>{if(r[1].toLowerCase().includes(w))sc+=1});if(key.split(' ').length>1&&key.endsWith(f[1]))sc+=1;
-    seen.add(r[0]);out.push({b:r[0],n:r[1],p:r[2],url:'https://www.musinsa.com/products/'+r[3],img:dImg(r[3],r[4]),spa:SPA_RE.test(r[0]),sc})}
-  if(typeof ZALL!=='undefined'){const gx=shopGrp(x);for(const z of ZALL){if(gx&&gx!=='etc'&&shopGrp(z)!==gx)continue;if(seen.has(z.b)||!z.p||z.p>=cap)continue;const nm=z.n.toLowerCase();if(f[2]?!f[2].test(z.n):!nm.includes(f[1]))continue;if(need.length&&!need.some(w=>nm.includes(w)))continue;
-    const ct=toks(z.n);let sc=0;src.forEach(w=>{if(ct.some(c=>c===w||(w.length>=3&&c.includes(w))))sc+=2});dset.forEach(w=>{if(nm.includes(w))sc+=1});if(sc<2)continue;seen.add(z.b);out.push(Object.assign({spa:false,sc},z))}}
-  out.sort((a,b)=>b.sc-a.sc||b.spa-a.spa);const best=out.length?out[0].sc:0;const good=out.filter(o=>o.sc>=Math.min(2,best));
-  const sp=good.filter(o=>o.spa).slice(0,2),rest=good.filter(o=>!o.spa);return sp.concat(rest).sort((a,b)=>b.sc-a.sc).slice(0,k||6)};
-const dupRow=x=>{const l=dupesOf(x);return l.length?`<div class="sh-h">${tx('dupeMany')}</div><div class="sh-row">${l.map(d=>`<a class="sh-d" href="${esc(d.url)}" target="_blank" rel="noopener"><span class="sh-c" style="background-image:${cssUrl(d.img)}">${x.p&&d.p<x.p?`<em>−${Math.max(1,Math.round((1-d.p/x.p)*100))}%</em>`:d.spa?'<em>SPA</em>':''}</span><b>${esc(d.b)}</b><span class="small">${esc(d.n)}</span><span class="price">${won(d.p)}</span></a>`).join('')}</div>`:''};
+/* ===== 듀프 엔진 v2: 종류 + 소재 + 디테일 + 색이 같은 것만, ZARA·UNIQLO·SPA·허락받은 보세샵·무신사에서 ===== */
+const ATTR=[
+ [/트위드|tweed|부클|boucle|bouclé/i,'트위드','m'],[/레더|leather|가죽|PU(\s|$)|페이크 ?레더|faux leather/i,'레더','m'],[/스웨이드|suede/i,'스웨이드','m'],
+ [/캐시미어|cashmere/i,'캐시미어','m'],[/(^|[^가-힣])울|wool|메리노|merino/i,'울','m'],[/데님|denim|청(\s|$)|진(\s|$)|jean/i,'데님','m'],[/리넨|린넨|linen/i,'리넨','m'],
+ [/코듀로이|골덴|corduroy/i,'코듀로이','m'],[/퍼(\s|$)|fur|시어링|shearling|무스탕|양털|faux fur/i,'퍼','m'],[/퀼팅|quilt/i,'퀼팅','m'],[/나일론|nylon/i,'나일론','m'],
+ [/새틴|satin|실크|silk/i,'새틴','m'],[/시폰|chiffon|쉬폰/i,'시폰','m'],[/벨벳|velvet|벨루어/i,'벨벳','m'],[/모헤어|mohair|헤어리/i,'모헤어','m'],[/케이블|cable/i,'케이블','m'],
+ [/헤링본|herringbone/i,'헤링본','m'],[/체크|check|타탄|tartan|플래드|plaid|깅엄|gingham/i,'체크','m'],[/스트라이프|stripe|줄무늬/i,'스트라이프','m'],[/도트|dot|땡땡/i,'도트','m'],
+ [/플로럴|floral|꽃무늬|플라워/i,'플로럴','m'],[/레이스|\blace\b/i,'레이스','m'],[/크로셰|crochet|코바늘/i,'크로셰','m'],[/메탈릭|metallic|시퀸|sequin|스팽글/i,'시퀸','m'],[/캔버스|canvas/i,'캔버스','m'],[/파이톤|python|크로커|croc|레오파드|leopard|호피|애니멀/i,'애니멀','m'],
+ [/크롭|crop/i,'크롭','d'],[/롱(\s|$)|맥시|maxi|long(\s|$)/i,'롱','d'],[/미니(\s|$)|mini/i,'미니','d'],[/와이드|wide/i,'와이드','d'],[/플레어|flare|부츠컷|bootcut/i,'플레어','d'],
+ [/스트레이트|straight/i,'스트레이트','d'],[/반팔|반소매|숏 ?슬리브|short ?sleeve/i,'반팔','d'],[/긴팔|긴소매|롱 ?슬리브|long ?sleeve/i,'긴팔','d'],[/슬림|slim|스키니|skinny/i,'슬림','d'],[/오버|oversize|루즈|loose|박시|boxy/i,'오버핏','d'],[/더블|double/i,'더블','d'],
+ [/후드|hood/i,'후드','d'],[/카라|collar|칼라/i,'카라','d'],[/브이넥|v-?neck/i,'브이넥','d'],[/하이넥|터틀|turtle|모크넥|mock/i,'하이넥','d'],[/리본|ribbon|bow(\s|$)/i,'리본','d'],
+ [/프릴|frill|러플|ruffle/i,'프릴','d'],[/플리츠|pleat/i,'플리츠','d'],[/벨티드|belted|벨트(\s|$)/i,'벨트','d'],[/체인|chain/i,'체인','d'],[/골드|gold/i,'골드','d'],[/실버|silver/i,'실버','d'],
+ [/진주|pearl/i,'진주','d'],[/스퀘어|square/i,'스퀘어','d'],[/포인티드|pointed|뾰족/i,'포인티드','d'],[/플랫폼|platform|통굽/i,'플랫폼','d'],[/스트랩|strap/i,'스트랩','d'],
+ [/플랩|flap/i,'플랩','d'],[/숄더|shoulder/i,'숄더','d'],[/미디(\s|$)|midi/i,'미디','d'],[/A라인|a-?line/i,'A라인','d'],[/머메이드|mermaid/i,'머메이드','d'],[/슬릿|slit/i,'슬릿','d'],
+ [/블랙|black|bk\b|검정|네로|nero/i,'블랙','c'],[/화이트|white|흰/i,'화이트','c'],[/아이보리|ivory|크림|cream|에크루|ecru|오프 ?화이트|off ?white/i,'아이보리','c'],[/그레이|gray|grey|회색|차콜|charcoal|멜란지/i,'그레이','c'],
+ [/네이비|navy/i,'네이비','c'],[/베이지|beige|카멜|camel|샌드|sand|탄(\s|$)|tan(\s|$)|토프|taupe/i,'베이지','c'],[/브라운|brown|초코|모카|mocha|코코아/i,'브라운','c'],[/카키|khaki|올리브|olive/i,'카키','c'],
+ [/레드|\bred\b|버건디|burgundy|와인/i,'레드','c'],[/핑크|pink|로즈/i,'핑크','c'],[/블루|blue|스카이|하늘/i,'블루','c'],[/그린|green|민트/i,'그린','c'],[/옐로|yellow|버터/i,'옐로','c'],[/퍼플|purple|라벤더|lavender/i,'퍼플','c']];
+/* 서로 다른 '주 소재'면 듀프가 아님 (트위드 재킷 ↔ 가죽 재킷) */
+const MAT_MAIN=new Set(['트위드','레더','스웨이드','데님','퍼','코듀로이','새틴','벨벳','리넨','퀼팅','나일론','캔버스']);
+const attrsOf=t=>{const o={c:[],m:[],d:[]};t=t||'';for(const [re,w,k] of ATTR)if(re.test(t)&&!o[k].includes(w))o[k].push(w);return o};
+const kNorm=t=>String(t||'').replace(/\[[^\]]*\]|\([^)]*\)|\{[^}]*\}/g,' ').replace(/\s[-–_/]\s.*$/,' ').replace(/_[A-Z0-9-]{5,}.*$/,' ').replace(/\s+/g,' ').trim();
+const K_SKIP=/레깅스|브라(\s|$|렛)|브리프|트렁크|양말|삭스|팬티|파자마|잠옷|홈웨어|라운지|수영복|래시가드|키즈|아동|베이비|수납|미튼|키링|파우치 ?세트|우산|마스크|타올|타월|쿠션|담요/;
+const headKind=t=>{t=kNorm(t);if(!t||K_SKIP.test(t))return null;t=t.replace(/([가-힣])T(?=$|\s)/g,'$1 티셔츠').replace(/튜브 ?탑|크롭 ?탑|브라 ?탑|캐미솔/g,' 슬리브리스 ');let ms=[],mx=-1,last=null;
+  FINE.forEach((f,i)=>{const re=new RegExp(f[0].source,'gi');let m,e=-1;while((m=re.exec(t))){if(!m[0].length){re.lastIndex++;continue}const rest=t.slice(m.index);if(f[1]==='셔츠'&&/[티T]$/i.test(t.slice(0,m.index)))continue;if(f[1]==='발레 플랫'&&!(/슈즈|shoe/i.test(rest)||rest.trim().length<=m[0].length+1))continue;e=m.index+m[0].length}
+    if(e>=0){ms.push([i,e,f]);if(e>mx||(e===mx&&last&&i<last[0])){mx=e;last=[i,e,f]}}});
+  if(!last)return null;const c=ms.filter(a=>a[1]>=mx-4&&a[2][3]===last[2][3]).sort((a,b)=>a[0]-b[0]);return c[0][2]};
+const CAT_G=[[/슈즈|신발|부츠|로퍼|스니커|샌들|힐|플랫|구두|슬리퍼|뮬/,'shoes'],[/백|가방|bag/i,'bag'],[/향수|퍼퓸|뷰티/,'perfume'],[/주얼리|귀걸이|목걸이|반지|팔찌|모자|벨트|머플러|스카프|장갑|양말|헤어/,'acc']];
+const catGrp=c=>{for(const [re,g] of CAT_G)if(re.test(c||''))return g;return ''};
+const SPA_BR=/^(ZARA|UNIQLO|GU|스파오|탑텐|미쏘|에잇세컨즈|지오다노|무신사 스탠다드|무신사 스탠다드 우먼|후아유|로엠|갭|폴햄|베이직하우스|커버낫)$/;
+let SPA=[],SPA_UP='',DPOOL=null;
+const SPA_READY=(async()=>{if(!/^https?:/.test(location.protocol))return;try{const d=await fetch('spa.json?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);if(!d||!Array.isArray(d.items))return;SPA_UP=d.updated||'';
+  const IM=(s,im,u)=>{if(!im)return '';if(/^https?:/.test(im))return im;const b=d.img[s];if(s==='Z')return b+im+(/\.jpg/.test(im)?'':'/'+im.split('/').pop()+'.jpg')+'?w=480';const q=im.split('|');if(q.length===2){if(s==='U')return b+'UQ/ST3/kr/imagesgoods/'+q[0]+'/item/krgoods_'+q[1]+'_'+q[0]+'_3x4.jpg';if(s==='M')return b+q[0]+'/'+u+'/'+u+'_'+q[1]+'_500.jpg'}return b+im};
+  SPA=d.items.map(([s,b,n,p,im,u,col,g,cat])=>({spa:1,sp:s,b,n,p,col,g,cat,img:IM(s,im,u),url:d.url[s].replace('{}',u)})).filter(x=>x.p>0&&x.img);DPOOL=null}catch(e){}})();
+const dPool=()=>{if(DPOOL)return DPOOL;const out=[],seen=new Set();const add=(x,kind)=>{const id=x.url,id2=(x.b||'')+'|'+kNorm(x.n);if(!id||seen.has(id)||seen.has(id2))return;seen.add(id);seen.add(id2);const t=(x.n||'')+' '+(x.col||'');if(K_SKIP.test(x.n||''))return;x._f=x._f||headKind(x.n)||(x.sp==='U'?null:headKind(x.cat));if(!x._f)return;const cg=x.sp==='U'?'':catGrp(x.cat),SG=['shoes','bag','perfume','acc'];if(cg&&cg!==x._f[3]&&(SG.includes(cg)||SG.includes(x._f[3])))return;x._a=attrsOf(t);x._k=kind;out.push(x)};
+  SPA.forEach(x=>add(x,'spa'));
+  BS.forEach(x=>add(x,'bs'));
+  Object.values(DUP).forEach(l=>l.forEach(r=>add({b:r[0],n:r[1],p:r[2],url:'https://www.musinsa.com/products/'+r[3],img:dImg(r[3],r[4])},SPA_BR.test(r[0])?'spa':'ms')));
+  if(typeof ZALL!=='undefined')ZALL.forEach(z=>add(Object.assign({},z),'zz'));
+  DPOOL=out;return out};
+const dupesOf=(x,k)=>{const f=headKind(x.n)||(x.cat?fineOf(x.cat):null)||kindOf(x);if(!f)return [];
+  const A=attrsOf((x.n||'')+' '+(x.col||''));const xm=A.m.filter(m=>MAT_MAIN.has(m));
+  const cap=!x.p?Infinity:x.p>=150000?x.p*0.6:x.p*0.9;const fam=famOf(f[1]);const scored=[];
+  for(const c of dPool()){if(c.url===x.url||c.b===x.b||!c.p||c.p>=cap)continue;
+    let sc=0;if(c._f[1]===f[1])sc+=4;else if(c._f[3]===f[3]&&famOf(c._f[1])===fam&&fam)sc+=2;else continue;
+    const cm=c._a.m.filter(m=>MAT_MAIN.has(m));if(xm.length&&cm.length&&!cm.some(m=>xm.includes(m)))continue;
+    const why=[];A.m.forEach(m=>{if(c._a.m.includes(m)){sc+=3;why.push(m)}});if(xm.length&&!cm.some(m=>xm.includes(m)))sc-=3;if(!xm.length&&cm.length)sc-=2;
+    A.d.forEach(d=>{if(c._a.d.includes(d)){sc+=2;why.push(d)}});
+    if(A.c.length){if(c._a.c.some(v=>A.c.includes(v))){sc+=2;why.push(c._a.c.find(v=>A.c.includes(v)))}else if(c._a.c.length)sc-=1}
+    if(c._k==='spa')sc+=1;scored.push({c,sc,why})}
+  scored.sort((a,b)=>b.sc-a.sc||a.c.p-b.c.p);const best=scored.length?scored[0].sc:0;const need=Math.max(4,best-4);
+  const per={},out=[];for(const s of scored){if(s.sc<need)break;const c=s.c;if((per[c.b]=(per[c.b]||0)+1)>2)continue;
+    out.push({b:c.b,n:c.n,p:c.p,url:c.url,img:c.img,spa:c._k==='spa',bs:c._k==='bs',sc:s.sc,why:s.why});if(out.length>=(k||8))break}
+  /* 허락받은 보세샵이 하나도 없으면 가장 잘 맞는 보세 1개는 꼭 보여주기 */
+  if(!out.some(o=>o.bs)){const b=scored.find(s=>s.c._k==='bs'&&s.sc>=Math.max(4,best-6));if(b){const c=b.c;out.splice(Math.min(3,out.length),0,{b:c.b,n:c.n,p:c.p,url:c.url,img:c.img,bs:true,sc:b.sc,why:b.why})}}
+  return out.slice(0,k||8)};
+const dupRow=x=>{const l=dupesOf(x);return l.length?`<div class="sh-h">${tx('dupeMany')}</div><div class="sh-row">${l.map(d=>`<a class="sh-d" href="${esc(d.url)}" target="_blank" rel="noopener"><span class="sh-c" style="background-image:${cssUrl(d.img)}">${x.p&&d.p<x.p?`<em>−${Math.max(1,Math.round((1-d.p/x.p)*100))}%</em>`:d.spa?'<em>SPA</em>':''}</span><b>${esc(d.b)}${d.bs?' <i class="bs-tag">'+(LANG==='ko'?'보세':'Boutique')+'</i>':''}</b><span class="small">${esc(d.n)}</span>${d.why&&d.why.length?`<span class="why">${LANG==='ko'?'같은 점':'Match'} · ${esc(d.why.slice(0,3).join(' · '))}</span>`:''}<span class="price">${won(d.p)}</span></a>`).join('')}</div>`:''};
 const SPA_SITES=[['UNIQLO',q=>'https://www.uniqlo.com/kr/ko/search?q='+q],['ZARA',q=>'https://www.zara.com/kr/ko/search?searchTerm='+q],['H&M',q=>'https://www2.hm.com/ko_kr/search-results.html?q='+q],['COS',q=>'https://www.google.com/search?q='+encodeURIComponent('COS ')+q],['MANGO',q=>'https://www.google.com/search?q='+encodeURIComponent('MANGO ')+q],['SPAO',q=>'https://www.musinsa.com/search/goods?keyword='+encodeURIComponent('스파오 ')+q],['TOPTEN',q=>'https://www.musinsa.com/search/goods?keyword='+encodeURIComponent('탑텐 ')+q],['8SECONDS',q=>'https://www.musinsa.com/search/goods?keyword='+encodeURIComponent('에잇세컨즈 ')+q],['MIXXO',q=>'https://www.musinsa.com/search/goods?keyword='+encodeURIComponent('미쏘 ')+q],['무신사 스탠다드',q=>'https://www.musinsa.com/search/goods?keyword='+encodeURIComponent('무신사 스탠다드 ')+q]];
 const spaRow=x=>{const f=kindOf(x);if(!f)return '';const d=descOf(x.n||'',f).slice(0,1);const q=encodeURIComponent([...d,f[1]].join(' '));
   return `<div class="sh-h">${tx('spaRow')} · ${esc([...d,f[1]].join(' '))}</div><div class="spa-chips">${SPA_SITES.map(([n,u])=>`<a class="chip" href="${esc(u(q))}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('')}</div>`};
@@ -1466,7 +1511,7 @@ function result(){
      const ko=LANG==='ko';
      const secs=[
        ['key',ko?'내 유형 핵심 아이템':'Key items',ko?'원본과 가장 닮은 듀프까지':'With their closest dupes','✦',key,x=>catName(PROD[R.code][x.i][0])],
-       ['ms',ko?'무신사 · SPA 추천':'Musinsa & SPA picks',ko?'이 무드로 고른 새 상품':'New picks for this mood','M',tp.concat(sp),x=>x.b],
+       ['ms',ko?'ZARA · UNIQLO · SPA 듀프':'ZARA · UNIQLO · SPA dupes',ko?'핵심 아이템과 닮은 SPA 상품':'SPA look-alikes of your key items','M',sp.concat(tp),x=>x.b],
        ['zz',ko?'지그재그 · 여성 의류':'ZIGZAG · Womenswear',ko?'요즘 인기 여성 쇼핑몰':'Trending women’s shops','Z',zz,x=>x.b],
        ['wc',ko?'W컨셉 · 디자이너 브랜드':'W CONCEPT · Designer brands',ko?'여성 디자이너 브랜드':'Women’s designer labels','W',wc,x=>x.b],
        ['fr',ko?'빈티지 · 후르츠패밀리':'Vintage · Fruits Family',ko?'세상에 하나뿐인 중고 매물':'One-of-a-kind resale','V',fr,x=>ko?'빈티지':'Vintage'],
