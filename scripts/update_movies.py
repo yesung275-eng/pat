@@ -61,25 +61,53 @@ def wikidata():
                     "kr": b.get("kr", {}).get("value") == "true"})
     return out
 
-def find_ost(title):
-    key = norm(title)[:10]
-    for term in (title + " soundtrack", title + " original motion picture soundtrack", title):
-        try:
-            r = requests.get("https://itunes.apple.com/search",
-                             params={"term": term, "entity": "song", "limit": 40, "country": "US"},
-                             headers=UA, timeout=20)
-            r.raise_for_status()
-            res = r.json().get("results", [])
-        except Exception:
-            res = []
-        time.sleep(1.0)
-        hits = [x for x in res if x.get("previewUrl") and key and key in norm(x.get("collectionName"))
-                and (OST_RE.search(x.get("collectionName", "")) or "from" in x.get("trackName", "").lower())]
-        if hits:
-            # 영화 제목이 곡명에 들어간 메인 테마나, 유명 가수 곡을 먼저
-            hits.sort(key=lambda x: (0 if "(from" in x.get("trackName", "").lower() else 1, x.get("trackNumber", 99)))
-            h = hits[0]
-            return h["artistName"], h["trackName"]
+JUNK_RE = re.compile(r"sped|slowed|cover|trailer|karaoke|tribute|헌정|lofi|lo-fi|piano version|8-bit|remix|instrumental version|inspired by|music box|lullaby", re.I)
+
+def itunes(term):
+    try:
+        r = requests.get("https://itunes.apple.com/search",
+                         params={"term": term, "entity": "song", "limit": 50, "country": "US"},
+                         headers=UA, timeout=20)
+        r.raise_for_status()
+        res = r.json().get("results", [])
+    except Exception:
+        res = []
+    time.sleep(1.0)
+    return res
+
+QUOTE_RE = re.compile(r"[\'\"“‘]([^\'\"”’]+)[\'\"”’]")
+
+def other_film(col, key):
+    # 앨범 이름 안에 다른 영화 제목이 따옴표로 들어 있으면 그 영화 OST예요
+    return any(norm(q) and key not in norm(q) and norm(q) not in key for q in QUOTE_RE.findall(col))
+
+def find_ost(en, ko, korean, year):
+    """공식 OST 앨범(앨범 이름이 영화 제목으로 시작)에서만 곡을 골라요."""
+    titles = [t for t in ([ko, en] if korean else [en]) if t]
+    for title in titles:
+        key = norm(title)
+        if len(key) < 2:
+            continue
+        for term in (title + " soundtrack", title + " original motion picture soundtrack", title + " OST"):
+            hits = []
+            for x in itunes(term):
+                col, trk = x.get("collectionName", ""), x.get("trackName", "")
+                if not x.get("previewUrl") or JUNK_RE.search(col) or JUNK_RE.search(trk):
+                    continue
+                if not norm(col).startswith(key):
+                    continue
+                if not (OST_RE.search(col) or (korean and "ost" in col.lower())):
+                    continue
+                if other_film(col, key):
+                    continue
+                y = int((x.get("releaseDate") or "0000")[:4] or 0)
+                if y < year - 1 and not re.search(r"songs from|music from", col, re.I):
+                    continue
+                hits.append(x)
+            if hits:
+                hits.sort(key=lambda x: (0 if "(from" in x.get("trackName", "").lower() else 1, x.get("trackNumber", 99)))
+                h = hits[0]
+                return h["artistName"], h["trackName"]
     return None
 
 def main():
@@ -98,7 +126,7 @@ def main():
         if k in seen:
             continue
         seen.add(k)
-        ost = find_ost(f["en"])
+        ost = find_ost(f["en"], f["ko"], f["kr"], int(f["first"][:4]))
         if not ost:
             print("skip (OST 없음):", f["ko"], "/", f["en"])
             continue
