@@ -1,7 +1,7 @@
 """
 파핏 신작 영화 자동 업데이트
-- 위키데이터에서 최근 1년 안에 개봉한 화제작(여러 나라 위키백과에 문서가 많은 영화)을 찾아요.
-- 한국 영화는 기준을 낮춰서 같이 찾아요.
+- 위키백과의 '올해 세계 흥행 TOP 10'과 '올해 한국 박스오피스 1위 영화' 표에서 영화를 가져와요.
+  (그래서 다들 아는 영화만 들어와요. 최근 1년 안에 개봉한 영화만.)
 - 애플 음악(아이튠즈)에서 그 영화의 공식 OST를 찾아, 미리듣기가 되는 영화만 넣어요.
 - 장르로 파핏의 4가지 무드(WO, WN, CO, CN) 중 하나를 정해요.
 - 결과를 movies.json에 저장해요. 실패하면 예전 파일을 그대로 둬요.
@@ -12,24 +12,8 @@ import requests
 UA = {"User-Agent": "pafit-movie-bot/1.0 (https://yesung275-eng.github.io/pat/)"}
 KST = datetime.timezone(datetime.timedelta(hours=9))
 TODAY = datetime.datetime.now(KST).date()
-SINCE = TODAY - datetime.timedelta(days=365)
-MAX_MOVIES = 24
-
-QUERY = """
-SELECT ?f ?en ?ko ?art ?links (MIN(?d) AS ?first) (GROUP_CONCAT(DISTINCT ?gl; separator="|") AS ?genres) ?kr WHERE {
-  ?f wdt:P31 wd:Q11424; wdt:P577 ?d; wikibase:sitelinks ?links.
-  ?art schema:about ?f; schema:isPartOf <https://en.wikipedia.org/>.
-  OPTIONAL { ?f rdfs:label ?en FILTER(lang(?en) = "en") }
-  OPTIONAL { ?f rdfs:label ?ko FILTER(lang(?ko) = "ko") }
-  OPTIONAL { ?f wdt:P136 ?g. ?g rdfs:label ?gl FILTER(lang(?gl) = "en") }
-  BIND(EXISTS { ?f wdt:P495 wd:Q884 } AS ?kr)
-  FILTER(?links >= 12)
-}
-GROUP BY ?f ?en ?ko ?art ?links ?kr
-HAVING (MIN(?d) >= "%s"^^xsd:dateTime && MIN(?d) <= "%s"^^xsd:dateTime && (?links >= 35 || ?kr))
-ORDER BY DESC(?links)
-LIMIT 80
-""" % (SINCE.isoformat() + "T00:00:00Z", TODAY.isoformat() + "T23:59:59Z")
+SINCE = TODAY - datetime.timedelta(days=460)
+MAX_MOVIES = 16
 
 OST_RE = re.compile(r"original motion picture|motion picture soundtrack|original score|from the motion picture|"
                     r"songs from the motion picture|music from the motion picture|original soundtrack|\bost\b|영화", re.I)
@@ -47,19 +31,82 @@ def mood_of(genres):
         return "WN"
     return "WO"
 
-def wikidata():
-    r = requests.get("https://query.wikidata.org/sparql", params={"query": QUERY, "format": "json"},
-                     headers=UA, timeout=90)
-    r.raise_for_status()
-    out = []
-    for b in r.json()["results"]["bindings"]:
-        wiki = requests.utils.unquote(b["art"]["value"].split("/wiki/")[1]).replace("_", " ")
-        en = b.get("en", {}).get("value") or re.sub(r"\s*\((\d{4} )?film\)$", "", wiki)
-        ko = b.get("ko", {}).get("value") or en
-        out.append({"en": en, "ko": ko, "wiki": wiki, "first": b["first"]["value"][:10],
-                    "links": int(b["links"]["value"]), "genres": b.get("genres", {}).get("value", ""),
-                    "kr": b.get("kr", {}).get("value") == "true"})
+WIKI = "https://en.wikipedia.org/w/api.php"
+WD = "https://www.wikidata.org/w/api.php"
+
+def get_json(url, params, tries=3):
+    for i in range(tries):
+        try:
+            r = requests.get(url, params=params, headers=UA, timeout=30)
+            r.raise_for_status()
+            return r.json()
+        except Exception as e:
+            print("  retry", i + 1, url, e)
+            time.sleep(3 * (i + 1))
+    return {}
+
+def wikitext(page):
+    d = get_json(WIKI, {"action": "parse", "page": page, "prop": "wikitext", "format": "json", "redirects": 1})
+    return d.get("parse", {}).get("wikitext", {}).get("*", "")
+
+LINK_RE = re.compile(r"''\s*\[\[([^\]|#]+)(?:\|[^\]]*)?\]\]")
+
+def popular_titles():
+    """올해 세계 흥행 TOP 10 + 올해 한국 박스오피스 1위 영화 (위키백과 표)"""
+    years = [TODAY.year] + ([TODAY.year - 1] if TODAY.month <= 3 else [])
+    titles = []
+    for y in years:
+        txt = wikitext(f"{y} in film")
+        i = txt.find("Highest-grossing films")
+        j = txt.find("|}", i)
+        if i >= 0 and j > i:
+            titles += LINK_RE.findall(txt[i:j])
+        txt = wikitext(f"List of {y} box office number-one films in South Korea")
+        i = txt.find("{|")
+        j = txt.rfind("|}")
+        if i >= 0 and j > i:
+            titles += LINK_RE.findall(txt[i:j])
+    out, seen = [], set()
+    for t in titles:
+        t = t.strip()
+        if t and t not in seen:
+            seen.add(t)
+            out.append(t)
     return out
+
+FILM_TYPES = {"Q11424", "Q202866", "Q29168811", "Q24869"}  # 영화, 애니메이션 영화
+
+def claim_ids(ent, p):
+    return [c["mainsnak"].get("datavalue", {}).get("value", {}).get("id") for c in ent.get("claims", {}).get(p, [])]
+
+def film_info(titles):
+    films = []
+    for k in range(0, len(titles), 40):
+        d = get_json(WD, {"action": "wbgetentities", "sites": "enwiki", "titles": "|".join(titles[k:k + 40]),
+                          "props": "sitelinks|labels|claims", "languages": "en|ko", "format": "json", "redirects": "yes"})
+        for e in d.get("entities", {}).values():
+            if "missing" in e or not FILM_TYPES & set(claim_ids(e, "P31")):
+                continue
+            dates = [c["mainsnak"].get("datavalue", {}).get("value", {}).get("time", "")[1:11]
+                     for c in e.get("claims", {}).get("P577", [])]
+            dates = sorted(x for x in dates if x[:4].isdigit())
+            if not dates or dates[0] < SINCE.isoformat() or dates[0] > TODAY.isoformat():
+                continue
+            wiki = e["sitelinks"]["enwiki"]["title"]
+            lab = e.get("labels", {})
+            en = lab.get("en", {}).get("value") or re.sub(r"\s*\((\d{4} )?film\)$", "", wiki)
+            films.append({"en": en, "ko": lab.get("ko", {}).get("value") or en, "wiki": wiki, "first": dates[0],
+                          "kr": "Q884" in claim_ids(e, "P495"), "genre_ids": [g for g in claim_ids(e, "P136") if g]})
+    gids = sorted({g for f in films for g in f["genre_ids"]})
+    names = {}
+    for k in range(0, len(gids), 50):
+        d = get_json(WD, {"action": "wbgetentities", "ids": "|".join(gids[k:k + 50]), "props": "labels",
+                          "languages": "en", "format": "json"})
+        for gid, e in d.get("entities", {}).items():
+            names[gid] = e.get("labels", {}).get("en", {}).get("value", "")
+    for f in films:
+        f["genres"] = "|".join(names.get(g, "") for g in f.pop("genre_ids"))
+    return films
 
 JUNK_RE = re.compile(r"sped|slowed|cover|trailer|karaoke|tribute|헌정|lofi|lo-fi|piano version|8-bit|remix|instrumental version|inspired by|music box|lullaby", re.I)
 
@@ -110,60 +157,20 @@ def find_ost(en, ko, korean, year):
                 return h["artistName"], h["trackName"]
     return None
 
-def peak_views(wiki_host, title):
-    """최근 1년 중 가장 많이 본 달의 위키백과 조회수 (유명한 정도)"""
-    if not title:
-        return 0
-    start = (TODAY - datetime.timedelta(days=365)).strftime("%Y%m01")
-    end = TODAY.strftime("%Y%m%d")
-    url = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/%s/all-access/user/%s/monthly/%s00/%s00"
-           % (wiki_host, requests.utils.quote(title.replace(" ", "_"), safe=""), start, end))
-    try:
-        r = requests.get(url, headers=UA, timeout=20)
-        return max([i["views"] for i in r.json().get("items", [])] or [0])
-    except Exception:
-        return 0
-
-def ko_title(wiki):
-    try:
-        r = requests.get("https://www.wikidata.org/w/api.php", headers=UA, timeout=20,
-                         params={"action": "wbgetentities", "sites": "enwiki", "titles": wiki,
-                                 "props": "sitelinks", "format": "json"})
-        for e in r.json().get("entities", {}).values():
-            return e.get("sitelinks", {}).get("kowiki", {}).get("title")
-    except Exception:
-        return None
-
-# 한국 사람들도 다 아는 영화만: 영어 위키 한 달 500만 회 이상, 또는 한국어 위키 한 달 8000회 이상
-EN_MIN, KO_MIN = 5_000_000, 8_000
-
-def famous(f):
-    en = peak_views("en.wikipedia", f["wiki"])
-    if en >= EN_MIN:
-        return True
-    ko = peak_views("ko.wikipedia", ko_title(f["wiki"]))
-    print(f"     조회수 en {en:,} / ko {ko:,}")
-    return ko >= KO_MIN
-
 def main():
     try:
         old = json.load(open("movies.json", encoding="utf-8"))
     except Exception:
         old = {"movies": []}
-    try:
-        films = wikidata()
-    except Exception as e:
-        print("KEEP 위키데이터를 못 읽었어요:", e)
-        return
+    titles = popular_titles()
+    print("흥행작 후보:", titles)
+    films = film_info(titles) if titles else []
     seen, movies = set(), []
     for f in films:
         k = norm(f["wiki"])
         if k in seen:
             continue
         seen.add(k)
-        if not famous(f):
-            print("skip (덜 유명함):", f["ko"], "/", f["en"])
-            continue
         ost = find_ost(f["en"], f["ko"], f["kr"], int(f["first"][:4]))
         if not ost:
             print("skip (OST 없음):", f["ko"], "/", f["en"])
