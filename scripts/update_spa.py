@@ -6,7 +6,6 @@
 - 어떤 브랜드를 못 읽으면 그 브랜드는 어제 데이터를 그대로 둬요.
 """
 import json, re, time, datetime
-from urllib.parse import unquote
 import requests
 
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -68,6 +67,9 @@ def zara_categories():
     return res
 
 
+ZARA_CAP = 90  # 카테고리당 앞쪽(대표) 상품만
+
+
 def zara():
     items, seen = [], set()
     cats = zara_categories()
@@ -76,24 +78,25 @@ def zara():
         d = get_json(f"https://www.zara.com/kr/ko/category/{cid}/products?ajax=true")
         if not d:
             continue
+        got = 0
         for g in d.get("productGroups", []):
             for e in g.get("elements", []):
                 for c in e.get("commercialComponents") or []:
                     try:
                         seo = c.get("seo") or {}
                         pid = seo.get("seoProductId")
-                        if not pid or pid in seen or not c.get("price"):
+                        if not pid or pid in seen or not c.get("price") or got >= ZARA_CAP:
                             continue
                         col = ((c.get("detail") or {}).get("colors") or [{}])[0]
                         xm = (col.get("xmedia") or c.get("xmedia") or [{}])[0]
                         img = (xm.get("extraInfo") or {}).get("deliveryUrl") or ""
-                        img = img.replace("https://static.zara.net/assets/public/", "")
-                        kw = unquote(seo.get("keyword") or "")
+                        img = img.replace("https://static.zara.net/assets/public/", "").split("?")[0]
+                        img = img.rsplit("/", 1)[0] if img.endswith(".jpg") else img
                         price = int(c["price"]) // (100 if c["price"] > 10_000_000 else 1)
                         seen.add(pid)
-                        items.append(["Z", "ZARA", clean(c.get("name")), price, img, f"{kw}-p{pid}",
-                                      clean(col.get("name")), "W" if sec == "WOMAN" else "M",
-                                      clean(c.get("subfamilyName") or c.get("familyName") or cname)])
+                        got += 1
+                        items.append(["Z", "ZARA", clean(c.get("name")), price, img, pid,
+                                      clean(col.get("name")), "W" if sec == "WOMAN" else "M", clean(cname)])
                     except Exception as ex:
                         print("  zara skip", ex)
     return items
@@ -124,8 +127,12 @@ def uniqlo():
                 cname = next((c.get("name") for c in cols if c.get("displayCode") == rep), cols[0].get("name") if cols else "")
                 main = (it.get("images") or {}).get("main") or {}
                 im = (main.get(rep) or (list(main.values())[0] if main else {})).get("image", "")
-                im = im.replace("https://image.uniqlo.com/", "")
+                m = re.search(r"UQ/ST3/kr/imagesgoods/(\d+)/item/krgoods_(\w+?)_\1_3x4\.jpg", im)
+                im = f"{m.group(1)}|{m.group(2)}" if m else im.replace("https://image.uniqlo.com/", "")
                 name = clean(it.get("name"))
+                if re.match(r"^(GU\s*)?(GIRLS|BOYS|KIDS|BABY|TODDLER)", name):
+                    seen.add(pid)
+                    continue
                 brand = "GU" if name.startswith("GU") else "UNIQLO"
                 name = re.sub(r"^GU\s*", "", name)
                 g = (it.get("genderName") or "").upper()
@@ -157,8 +164,10 @@ def musinsa():
                     continue
                 seen.add(no)
                 th = (x.get("thumbnail") or "").replace("https://image.msscdn.net/images/goods_img/", "")
+                m = re.match(r"(\d{8})/(\d+)/\2_(\d+)_500\.jpg$", th)
+                th = f"{m.group(1)}|{m.group(3)}" if m else th
                 g = x.get("displayGenderCode") or "U"
-                items.append(["M", x.get("brandName") or b, clean(x.get("goodsName")), int(x.get("finalPrice") or x.get("price") or 0),
+                items.append(["M", x.get("brandName") or b, re.sub(r"\s*_[A-Z0-9-]{6,}$", "", clean(x.get("goodsName"))), int(x.get("finalPrice") or x.get("price") or 0),
                               th, str(no), "", "W" if g == "F" else "M" if g == "M" else "U",
                               clean(x.get("displayCategoryDepth2Name") or x.get("displayCategoryDepth1Name"))])
                 n += 1
@@ -196,7 +205,7 @@ def main():
     res = {"updated": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
            "img": {"Z": "https://static.zara.net/assets/public/", "U": "https://image.uniqlo.com/",
                    "M": "https://image.msscdn.net/images/goods_img/"},
-           "url": {"Z": "https://www.zara.com/kr/ko/{}.html", "U": "https://www.uniqlo.com/kr/ko/products/{}",
+           "url": {"Z": "https://www.zara.com/kr/ko/x-p{}.html", "U": "https://www.uniqlo.com/kr/ko/products/{}",
                    "M": "https://www.musinsa.com/products/{}"},
            "items": out}
     json.dump(res, open("spa.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
