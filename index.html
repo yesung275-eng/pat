@@ -367,6 +367,7 @@ body.sheet-on #scrim{opacity:1;pointer-events:auto}body.sheet-on #sheet{transfor
 .viewbtn{margin-top:8px;padding:9px 18px;border-radius:999px;background:var(--fg);color:var(--ink);font-size:13px}
 .sh-h{font-size:12px;color:var(--mute);margin-top:4px}
 .sh-d .why{font-size:11px;color:#6b7a8f;max-width:156px;line-height:1.35}.bs-tag{font-style:normal;font-size:10px;font-weight:600;padding:1px 6px;border-radius:8px;background:#eef1f5;color:#556;vertical-align:1px}
+.zd{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;margin-top:8px;padding:8px 10px;border-radius:12px;background:#f4f1ec;color:#1b2533;text-decoration:none;font-size:12px}.zd span{font-size:10px;font-weight:700;letter-spacing:.04em;color:#8a6d3b}.zd b{font-size:12px}.zd em{font-style:normal;color:#556;margin-left:auto}
 .sh-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}
 .sh-d{flex:0 0 156px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;text-decoration:none}
 .sh-d b{font-size:12.5px;font-weight:400;max-width:156px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1355,7 +1356,7 @@ function liveHive(el){
     requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 
 const pcard=(x,badge)=>{const k=SHEET_ITEMS.push(x)-1;let dp=x.dp||0;if(!dp&&(x.w||x.x)&&x.p){const l=dupesOf(x,6).filter(d=>d.p<x.p);dp=l.length?Math.min(...l.map(d=>d.p)):0}
-  return `<button class="pc" data-k="${k}"><span class="pim">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.opacity=0">`:`<span class="noimg">${esc(x.b)}<br>${esc(x.n)}</span>`}${badge?`<em class="${x.bs?'shop':''}">${esc(badge)}</em>`:''}${x.ref?`<em class="rf">${LANG==='ko'?'같은 브랜드 참고 사진':'Same-brand ref photo'}</em>`:''}${dp&&x.p?`<em class="d">DUPE −${Math.max(1,Math.round((1-dp/x.p)*100))}%</em>`:''}</span>
+  return `<button class="pc" data-k="${k}"><span class="pim">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.opacity=0">`:`<span class="noimg">${esc(x.b)}<br>${esc(x.n)}</span>`}${badge?`<em class="${x.bs?'shop':''}">${esc(badge)}</em>`:''}${x.ref?`<em class="rf">${LANG==='ko'?'같은 브랜드 참고 사진':'Same-brand ref photo'}</em>`:''}${x.dref?`<em class="rf">${LANG==='ko'?'사진은 닮은 듀프':'Photo: a look-alike'}</em>`:''}${dp&&x.p?`<em class="d">DUPE −${Math.max(1,Math.round((1-dp/x.p)*100))}%</em>`:''}</span>
    <span class="pb">${esc(x.b)}</span><span class="pn">${esc(x.n)}</span><span class="pp">${x.p?won(x.p):(x.fr&&x.fr[0]&&x.fr[0].p?(LANG==='ko'?'후르츠 ':'Fruits ')+won(x.fr[0].p):'—')}</span></button>`};
 function bindItems(root){root.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>openItem(SHEET_ITEMS[+b.dataset.k]))}
 
@@ -1387,7 +1388,7 @@ const ATTR=[
  [/새틴|satin|실크|silk/i,'새틴','m'],[/시폰|chiffon|쉬폰/i,'시폰','m'],[/벨벳|velvet|벨루어/i,'벨벳','m'],[/모헤어|mohair|헤어리/i,'모헤어','m'],[/케이블|cable/i,'케이블','m'],
  [/헤링본|herringbone/i,'헤링본','m'],[/체크|check|타탄|tartan|플래드|plaid|깅엄|gingham/i,'체크','m'],[/스트라이프|stripe|줄무늬/i,'스트라이프','m'],[/도트|dot|땡땡/i,'도트','m'],
  [/플로럴|floral|꽃무늬|플라워/i,'플로럴','m'],[/레이스|\blace\b/i,'레이스','m'],[/크로셰|crochet|코바늘/i,'크로셰','m'],[/메탈릭|metallic|시퀸|sequin|스팽글/i,'시퀸','m'],[/캔버스|canvas/i,'캔버스','m'],[/파이톤|python|크로커|croc|레오파드|leopard|호피|애니멀/i,'애니멀','m'],
- [/크롭|crop/i,'크롭','d'],[/롱(\s|$)|맥시|maxi|long(\s|$)/i,'롱','d'],[/미니(\s|$)|mini/i,'미니','d'],[/와이드|wide/i,'와이드','d'],[/플레어|flare|부츠컷|bootcut/i,'플레어','d'],
+ [/크롭|crop/i,'크롭','d'],[/롱(\s|$)|맥시|maxi|long(\s|$)/i,'롱','d'],[/미니(?!멀)|mini(?!mal)/i,'미니','d'],[/와이드|wide/i,'와이드','d'],[/플레어|flare|부츠컷|bootcut/i,'플레어','d'],
  [/스트레이트|straight/i,'스트레이트','d'],[/반팔|반소매|숏 ?슬리브|short ?sleeve/i,'반팔','d'],[/긴팔|긴소매|롱 ?슬리브|long ?sleeve/i,'긴팔','d'],[/슬림|slim|스키니|skinny/i,'슬림','d'],[/오버|oversize|루즈|loose|박시|boxy/i,'오버핏','d'],[/더블|double/i,'더블','d'],
  [/후드|hood/i,'후드','d'],[/카라|collar|칼라/i,'카라','d'],[/브이넥|v-?neck/i,'브이넥','d'],[/하이넥|터틀|turtle|모크넥|mock/i,'하이넥','d'],[/리본|ribbon|bow(\s|$)/i,'리본','d'],
  [/프릴|frill|러플|ruffle/i,'프릴','d'],[/플리츠|pleat/i,'플리츠','d'],[/벨티드|belted|벨트(\s|$)/i,'벨트','d'],[/체인|chain/i,'체인','d'],[/골드|gold/i,'골드','d'],[/실버|silver/i,'실버','d'],
@@ -1400,18 +1401,24 @@ const ATTR=[
 const MAT_MAIN=new Set(['트위드','레더','스웨이드','데님','퍼','코듀로이','새틴','벨벳','리넨','퀼팅','나일론','캔버스']);
 const attrsOf=t=>{const o={c:[],m:[],d:[]};t=t||'';for(const [re,w,k] of ATTR)if(re.test(t)&&!o[k].includes(w))o[k].push(w);return o};
 const kNorm=t=>String(t||'').replace(/\[[^\]]*\]|\([^)]*\)|\{[^}]*\}/g,' ').replace(/\s[-–_/]\s.*$/,' ').replace(/_[A-Z0-9-]{5,}.*$/,' ').replace(/\s+/g,' ').trim();
-const K_SKIP=/레깅스|브라(\s|$|렛)|브리프|트렁크|양말|삭스|팬티|파자마|잠옷|홈웨어|라운지|수영복|래시가드|키즈|아동|베이비|수납|미튼|키링|파우치 ?세트|우산|마스크|타올|타월|쿠션|담요/;
+const K_SKIP=/레깅스|브라(\s|$|렛)|브리프|트렁크|양말|삭스|팬티|파자마|잠옷|홈웨어|라운지|수영복|래시가드|키즈|아동|베이비|수납|미튼|키링|파우치 ?세트|우산|마스크|타올|타월|쿠션|담요|리유저블|기프트 ?백|쇼핑 ?백|선물 ?포장|에코 ?백/;
 const headKind=t=>{t=kNorm(t);if(!t||K_SKIP.test(t))return null;t=t.replace(/([가-힣])T(?=$|\s)/g,'$1 티셔츠').replace(/튜브 ?탑|크롭 ?탑|브라 ?탑|캐미솔/g,' 슬리브리스 ');let ms=[],mx=-1,last=null;
   FINE.forEach((f,i)=>{const re=new RegExp(f[0].source,'gi');let m,e=-1;while((m=re.exec(t))){if(!m[0].length){re.lastIndex++;continue}const rest=t.slice(m.index);if(f[1]==='셔츠'&&/[티T]$/i.test(t.slice(0,m.index)))continue;if(f[1]==='발레 플랫'&&!(/슈즈|shoe/i.test(rest)||rest.trim().length<=m[0].length+1))continue;e=m.index+m[0].length}
     if(e>=0){ms.push([i,e,f]);if(e>mx||(e===mx&&last&&i<last[0])){mx=e;last=[i,e,f]}}});
   if(!last)return null;const c=ms.filter(a=>a[1]>=mx-4&&a[2][3]===last[2][3]).sort((a,b)=>a[0]-b[0]);return c[0][2]};
 const CAT_G=[[/슈즈|신발|부츠|로퍼|스니커|샌들|힐|플랫|구두|슬리퍼|뮬/,'shoes'],[/백|가방|bag/i,'bag'],[/향수|퍼퓸|뷰티/,'perfume'],[/주얼리|귀걸이|목걸이|반지|팔찌|모자|벨트|머플러|스카프|장갑|양말|헤어/,'acc']];
 const catGrp=c=>{for(const [re,g] of CAT_G)if(re.test(c||''))return g;return ''};
+const PDUPE={'Santal 33':['ENERGETICALLY NEW YORK'],'Tam Dao':['EVENING SAFARI DRIVE'],'Replica By the Fireplace':['BOHEMIAN OUD'],'Mojave Ghost':['SANTAL GLOW'],'Chance Eau Tendre':['APPLEJUICE'],'For Her EDP':['BRIGHT ROSE'],'Wood Sage & Sea Salt':['EBONY WOOD'],'Peony & Blush Suede':['SUEDE PETALS'],'Replica Jazz Club':['TOB/01 TABAC & JAZZ'],'Another 13':['BLANC-À-PORTER'],'H24':['RADIANT BLOOM'],'Un Jardin sur le Nil':['SALTY OCEAN BOUQUET'],'Ombré Leather':['VIBRANT LEATHER OUD OASIS','LTH/03 KNOW THE LEATHER']};
+const pKey=t=>String(t||'').toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]/g,'');
+const zPerf=nm=>{const k=pKey(nm);return SPA.filter(x=>x.sp==='Z'&&pKey(x.n).startsWith(k)&&/퍼퓸|뚜왈렛|PARFUM|ELIXIR|ML/i.test(x.n)&&!/세트|SET|\+|PACK|2X|2 X|핸드|CREAM|크림/i.test(x.n)).sort((a,b)=>b.p-a.p)[0]||null};
+const zSearch=nm=>'https://www.zara.com/kr/ko/search?searchTerm='+encodeURIComponent(nm.toLowerCase());
 const SPA_BR=/^(ZARA|UNIQLO|GU|스파오|탑텐|미쏘|에잇세컨즈|지오다노|무신사 스탠다드|무신사 스탠다드 우먼|후아유|로엠|갭|폴햄|베이직하우스|커버낫)$/;
 let SPA=[],SPA_UP='',DPOOL=null;
 const SPA_READY=(async()=>{if(!/^https?:/.test(location.protocol))return;try{const d=await fetch('spa.json?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);if(!d||!Array.isArray(d.items))return;SPA_UP=d.updated||'';
   const IM=(s,im,u)=>{if(!im)return '';if(/^https?:/.test(im))return im;const b=d.img[s];if(s==='Z')return b+im+(/\.jpg/.test(im)?'':'/'+im.split('/').pop()+'.jpg')+'?w=480';const q=im.split('|');if(q.length===2){if(s==='U')return b+'UQ/ST3/kr/imagesgoods/'+q[0]+'/item/krgoods_'+q[1]+'_'+q[0]+'_3x4.jpg';if(s==='M')return b+q[0]+'/'+u+'/'+u+'_'+q[1]+'_500.jpg'}return b+im};
   SPA=d.items.map(([s,b,n,p,im,u,col,g,cat])=>({spa:1,sp:s,b,n,p,col,g,cat,img:IM(s,im,u),url:d.url[s].replace('{}',u)})).filter(x=>x.p>0&&x.img);DPOOL=null}catch(e){}})();
+let CNEWS={},CNEWS_UP='';const CNEWS_READY=(async()=>{if(!/^https?:/.test(location.protocol))return;try{const d=await fetch('celebs.json?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null);if(d&&d.items){CNEWS=d.items;CNEWS_UP=d.updated||''}}catch(e){}})();
+const newsOf=c=>(CNEWS[c.n]||CNEWS[baseName(c)]||[]).map(([b,n,ck,src,dt,t,so])=>{const x={x:1,nw:1,who:c,b,n,ck,cat:(EXT_CAT[ck]||['아이템','Item'])[LANG==='ko'?0:1],p:0,src,url:src,img:'',date:dt,title:t,so};const dp=dupesOf(x,1)[0];if(dp){x.img=dp.img;x.dref=1}return x});
 const dPool=()=>{if(DPOOL)return DPOOL;const out=[],seen=new Set();const add=(x,kind)=>{const id=x.url,id2=(x.b||'')+'|'+kNorm(x.n);if(!id||seen.has(id)||seen.has(id2))return;seen.add(id);seen.add(id2);const t=(x.n||'')+' '+(x.col||'');if(K_SKIP.test(x.n||''))return;x._f=x._f||headKind(x.n)||(x.sp==='U'?null:headKind(x.cat));if(!x._f)return;const cg=x.sp==='U'?'':catGrp(x.cat),SG=['shoes','bag','perfume','acc'];if(cg&&cg!==x._f[3]&&(SG.includes(cg)||SG.includes(x._f[3])))return;x._a=attrsOf(t);x._k=kind;out.push(x)};
   SPA.forEach(x=>add(x,'spa'));
   BS.forEach(x=>add(x,'bs'));
@@ -1421,7 +1428,7 @@ const dPool=()=>{if(DPOOL)return DPOOL;const out=[],seen=new Set();const add=(x,
 const dupesOf=(x,k)=>{const f=headKind(x.n)||(x.cat?fineOf(x.cat):null)||kindOf(x);if(!f)return [];
   const A=attrsOf((x.n||'')+' '+(x.col||''));const xm=A.m.filter(m=>MAT_MAIN.has(m));
   const cap=!x.p?Infinity:x.p>=150000?x.p*0.6:x.p*0.9;const fam=famOf(f[1]);const scored=[];
-  for(const c of dPool()){if(c.url===x.url||c.b===x.b||!c.p||c.p>=cap)continue;
+  const floor=['bag','shoes','outer','coat','down'].includes(f[3])?9900:0;for(const c of dPool()){if(c.url===x.url||c.b===x.b||!c.p||c.p>=cap||c.p<floor)continue;
     let sc=0;if(c._f[1]===f[1])sc+=4;else if(c._f[3]===f[3]&&famOf(c._f[1])===fam&&fam)sc+=2;else continue;
     const cm=c._a.m.filter(m=>MAT_MAIN.has(m));if(xm.length&&cm.length&&!cm.some(m=>xm.includes(m)))continue;
     const why=[];A.m.forEach(m=>{if(c._a.m.includes(m)){sc+=3;why.push(m)}});if(xm.length&&!cm.some(m=>xm.includes(m)))sc-=3;if(!xm.length&&cm.length)sc-=2;
@@ -1497,6 +1504,7 @@ function result(){
      const ws=items.filter(x=>!x.ic);const hasExt=items.some(x=>x.x),hasW=items.some(x=>x.w);
      return `${sbox}${icons.length>1?`<div class="iconbar">${icons.map((x,i)=>{const n=countOf(x);return `<button data-ic="${i}" class="${i===cur?'on':''}">${esc(nameOf(x))}${n?`<em>${n}</em>`:''}</button>`}).join('')}</div>`:''}
      <div class="icohead"><b>${esc(nameOf(c))}</b><span>${esc(tr(c.d)||tr(ty.kr))}</span>${fact?`<span class="chip ok">${tr(fact)}</span>`:''}</div>
+     ${(()=>{const nw=newsOf(c);return nw.length?`<div class="sec"><h3>${LANG==='ko'?'요즘 입은 옷 · 뉴스':'Lately worn · news'}</h3><span class="label">${nw.length}</span></div><div class="pgrid">${nw.map(x=>pcard(x,'NEW · '+x.date.slice(5).replace('-','/'))).join('')}</div><p class="small center fine">${LANG==='ko'?'최근 2주 기사 제목에서 자동으로 찾았어요. 누르면 기사와 듀프가 나와요.':'Auto-found in the last 2 weeks of headlines. Tap for the article and dupes.'}</p>`:''})()}
      ${hive(c,items)}
      
      ${ws.length?`<div class="sec"><h3>${tx('allWorn')}</h3><span class="label">${ws.length}</span></div><div class="pgrid">${ws.map(x=>pcard(x,x.fc?'FRUITS · '+tx('fcShort'):tx('worn'))).join('')}</div>`:(items.length?'':`<p class="small center">${tx('noWorn')}</p>`)}
@@ -1531,10 +1539,11 @@ function result(){
        <div class="dc-rows"><div><span>${ko?'원본 가격':'Originals'}</span><s>${won(so)}</s></div><div class="dc-dupe"><span>${ko?'듀프 가격':'Dupes'}</span><b>${won(sd)}</b></div></div>
        <div class="dc-save">${ko?`<b>${won(so-sd)}</b> 아낄 수 있어요`:`You save <b>${won(so-sd)}</b>`}</div></div>
      ${secs.map(card).join('')}<p class="small center fine">${ko?'가격은 바뀔 수 있어요':'Prices may change'}</p>`},
-   scent:()=>{const pf=PERF[R.code];if(!pf)return '';const buy=pf.buy.map(r=>({lk:1,b:r[0],n:r[1],p:r[2],url:'https://www.musinsa.com/products/'+r[3],img:pImg(r[3],r[4])})).filter(x=>x.img);
+   scent:()=>{const pf=PERF[R.code];if(!pf)return '';const zds=[];pf.icon.forEach(([b,n])=>(PDUPE[n]||[]).forEach(z=>{const it=zPerf(z);if(it)zds.push(Object.assign({lk:1,dup:b+' '+n},it))}));const buy=pf.buy.map(r=>({lk:1,b:r[0],n:r[1],p:r[2],url:'https://www.musinsa.com/products/'+r[3],img:pImg(r[3],r[4])})).filter(x=>x.img);
      return `<div class="card soft perfhead"><div class="label">${tx('perfT')}</div><h2>${tr(pf.fam)}</h2><p class="tip">${tr(pf.mood)}</p></div>
      <div class="sec"><h3>${tx('perfIcon')}</h3><span class="label">${pf.icon.length}</span></div>
-     <div class="perfgrid">${pf.icon.map(([b,n,f,nk,ne])=>`<div class="perf"><span class="small">${esc(b)}</span><b>${esc(n)}</b><span class="chip">${esc(f)}</span><p>${esc(LANG==='ko'?nk:ne)}</p><div class="plinks"><a href="https://www.musinsa.com/search/goods?keyword=${encodeURIComponent(b+' '+n)}" target="_blank" rel="noopener">MUSINSA ↗</a><a href="https://www.google.com/search?q=${encodeURIComponent(b+' '+n)}" target="_blank" rel="noopener">${LANG==='ko'?'정보':'Info'} ↗</a></div></div>`).join('')}</div>
+     <div class="perfgrid">${pf.icon.map(([b,n,f,nk,ne])=>`<div class="perf"><span class="small">${esc(b)}</span><b>${esc(n)}</b><span class="chip">${esc(f)}</span><p>${esc(LANG==='ko'?nk:ne)}</p><div class="plinks"><a href="https://www.musinsa.com/search/goods?keyword=${encodeURIComponent(b+' '+n)}" target="_blank" rel="noopener">MUSINSA ↗</a><a href="https://www.google.com/search?q=${encodeURIComponent(b+' '+n)}" target="_blank" rel="noopener">${LANG==='ko'?'정보':'Info'} ↗</a></div>${(PDUPE[n]||[]).map(z=>{const it=zPerf(z);return `<a class="zd" href="${esc(it?it.url:zSearch(z))}" target="_blank" rel="noopener"><span>ZARA ${LANG==='ko'?'듀프':'dupe'}</span><b>${esc(z)}</b>${it?`<em>${won(it.p)}</em>`:''}</a>`}).join('')}</div>`).join('')}</div>
+     ${zds.length?`<div class="sec"><h3>${LANG==='ko'?'ZARA 향수 듀프':'ZARA perfume dupes'}</h3><span class="label">${zds.length}</span></div><div class="pgrid">${zds.map(x=>pcard(x,(LANG==='ko'?'닮은 향 · ':'Like ')+x.dup)).join('')}</div><p class="small center fine">${LANG==='ko'?'듀프 짝은 향수 리뷰 사이트들이 정리한 비교를 참고했어요. 가격은 ZARA 공식몰 기준으로 매일 바뀌어요.':'Dupe pairs follow perfume review sites. Prices update daily from ZARA.'}</p>`:''}
      <div class="sec"><h3>${tx('perfBuy')}</h3><span class="label">${buy.length}</span></div><div class="pgrid">${buy.map(x=>pcard(x,x.b)).join('')}</div>`}
   };
   const show=k=>{CUR_TAB=k;SHEET_ITEMS=[];if(typeof syncTapeTab==='function')syncTapeTab(k);stage.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));$('#tabc').innerHTML=tabs[k]();bindItems($('#tabc'));
