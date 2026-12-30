@@ -29,7 +29,7 @@ BRANDS = [
     (r"불가리|bvlgari|bulgari", "BVLGARI"), (r"반클리프|van cleef", "VAN CLEEF & ARPELS"), (r"쇼메|chaumet", "CHAUMET"), (r"롤렉스|rolex", "ROLEX"),
     (r"오메가|omega", "OMEGA"), (r"나이키|nike", "NIKE"), (r"아디다스|adidas", "ADIDAS"), (r"뉴발란스|new balance", "NEW BALANCE"),
     (r"아식스|asics", "ASICS"), (r"컨버스|converse", "CONVERSE"), (r"살로몬|salomon", "SALOMON"), (r"오니츠카|onitsuka", "ONITSUKA TIGER"),
-    (r"아미(?!노)|ami paris", "AMI"), (r"메종 ?키츠네|kitsune", "MAISON KITSUNÉ"), (r"마르니|marni", "MARNI"), (r"질 ?샌더|jil sander", "JIL SANDER"),
+    (r"아미 ?파리|ami paris|아미(?= ?(하트|로고|니트|가디건|셔츠|맨투맨|카디건))", "AMI"), (r"메종 ?키츠네|kitsune", "MAISON KITSUNÉ"), (r"마르니|marni", "MARNI"), (r"질 ?샌더|jil sander", "JIL SANDER"),
     (r"더 ?로우|the row", "THE ROW"), (r"마뗑킴|matin kim", "MATIN KIM"), (r"마르디 ?메크르디|mardi mercredi", "MARDI MERCREDI"),
     (r"스탠드오일|stand oil", "STAND OIL"), (r"아더에러|ader error", "ADER ERROR"), (r"랄프 ?로렌|ralph lauren", "RALPH LAUREN"),
     (r"라코스테|lacoste", "LACOSTE"), (r"칼하트|carhartt", "CARHARTT"), (r"스투시|stussy", "STÜSSY"), (r"슈프림|supreme", "SUPREME"),
@@ -58,6 +58,7 @@ KINDS = [
 ]
 KINDS = [(re.compile(r"((?:[가-힣A-Za-z0-9]+\s){0,2}?)(" + p + r")", re.I), ck) for p, ck in KINDS]
 STOP_MOD = re.compile(r"^(입고|들고|신고|쓰고|착용|공항|패션|룩|화보|일상|근황|여신|미모|완벽|매력|분위기|시크|러블리|청순|우아|과감|파격|역대급|그녀의|제니의|올블랙|올화이트)$")
+PARTICLE = re.compile(r"(서|에서|에|로|으로|와|과|의|도|는|은|이|가|를|을|까지|부터|처럼|만)$|[…·,.!?\"'“”‘’]")
 CELEB_ROW = re.compile(r"\['([^']+)','([^']*)','(WOE|WOS|WNE|WNS|COE|COS|CNE|CNS)','[^']*','[^']*'(?:,'([^']*)')?\]")
 
 
@@ -109,7 +110,7 @@ def parse(title, name):
         m = re_.search(title)
         if not m:
             continue
-        mods = [w for w in (m.group(1) or "").split() if not STOP_MOD.match(w) and not any(r.search(w) for r, _ in BRANDS) and name not in w]
+        mods = [w for w in (m.group(1) or "").split() if not STOP_MOD.match(w) and not PARTICLE.search(w) and not any(r.search(w) for r, _ in BRANDS) and name not in w]
         item = " ".join(mods[-1:] + [m.group(2)]).strip()
         return brands[0], item, ck
     return None
@@ -128,7 +129,7 @@ def main():
     out, found = {}, 0
     since = NOW - datetime.timedelta(days=KEEP_DAYS)
     for ko, en, grp in celebs():
-        q = (f"{grp} {ko}" if grp else ko) + " 착용 when:14d"
+        q = (f"{grp} {ko}" if grp else f'"{ko}"') + " (착용 OR 패션 OR 공항 OR 룩 OR 입고 OR 들고) when:14d"
         got, seen = [], set()
         for title, link, d, src in news(q):
             if d < since:
