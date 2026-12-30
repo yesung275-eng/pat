@@ -85,7 +85,7 @@ def film_info(titles):
         d = get_json(WD, {"action": "wbgetentities", "sites": "enwiki", "titles": "|".join(titles[k:k + 40]),
                           "props": "sitelinks|labels|claims", "languages": "en|ko", "format": "json", "redirects": "yes"})
         for e in d.get("entities", {}).values():
-            if "missing" in e or not FILM_TYPES & set(claim_ids(e, "P31")):
+            if "missing" in e or "ko" not in e.get("labels", {}) or not FILM_TYPES & set(claim_ids(e, "P31")):
                 continue
             dates = [c["mainsnak"].get("datavalue", {}).get("value", {}).get("time", "")[1:11]
                      for c in e.get("claims", {}).get("P577", [])]
@@ -130,7 +130,7 @@ def other_film(col, key):
 
 def find_ost(en, ko, korean, year):
     """공식 OST 앨범(앨범 이름이 영화 제목으로 시작)에서만 곡을 골라요."""
-    titles = [t for t in ([ko, en] if korean else [en]) if t]
+    titles = [t for t in ([ko] if korean else [en]) if t]
     for title in titles:
         key = norm(title)
         if len(key) < 2:
