@@ -85,7 +85,7 @@ def zara():
                     try:
                         seo = c.get("seo") or {}
                         pid = seo.get("seoProductId")
-                        if not pid or pid in seen or not c.get("price") or got >= ZARA_CAP:
+                        if not pid or pid in seen or not c.get("price") or got >= (300 if "향수" in cname else ZARA_CAP):
                             continue
                         col = ((c.get("detail") or {}).get("colors") or [{}])[0]
                         xm = (col.get("xmedia") or c.get("xmedia") or [{}])[0]
