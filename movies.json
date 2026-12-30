@@ -1,13 +1,13 @@
 {
-"updated": "2026-12-30 13:22",
+"updated": "2026-12-30 13:37",
 "movies": [
 [
 "The Odyssey",
 "오디세이",
 2026,
 "The Odyssey (2026 film)",
-"Iago Augusto",
-"The Odyssey [Trailer Ost] [Cover]",
+"Ludwig Göransson",
+"Sirens",
 "CN",
 "2026-07-06"
 ],
@@ -36,8 +36,8 @@
 "프로젝트 헤일메리",
 2026,
 "Project Hail Mary (film)",
-"Speed Geek",
-"Sign of The Times (From \"Project Hail Mary”) [Sped-Up Version]",
+"Daniel Pemberton",
+"Ryland Grace, Cognition Assessment (from \"Project Hail Mary\")",
 "CN",
 "2026-03-18"
 ],
@@ -56,8 +56,8 @@
 "백룸",
 2026,
 "Backrooms (film)",
-"Maksim Fehrle",
-"Forthcoming",
+"Kane Parsons & Edo Van Breemen",
+"Handprint",
 "CO",
 "2026-05-07"
 ],
@@ -82,6 +82,16 @@
 "2026-06-10"
 ],
 [
+"Supergirl",
+"슈퍼걸: 우먼 오브 투모로우",
+2026,
+"Supergirl (2026 film)",
+"Claudia Sarne",
+"Supergirl",
+"CN",
+"2026-06-22"
+],
+[
 "The Devil Wears Prada 2",
 "악마는 프라다를 입는다 2",
 2026,
@@ -92,22 +102,12 @@
 "2026-04-20"
 ],
 [
-"Supergirl",
-"슈퍼걸: 우먼 오브 투모로우",
-2026,
-"Supergirl (2026 film)",
-"Geek Music",
-"Supergirl (2015) Main Theme [From \"Supergirl\"]",
-"CN",
-"2026-06-22"
-],
-[
 "Wuthering Heights",
 "폭풍의 언덕",
 2026,
 "Wuthering Heights (2026 film)",
 "Anthony Willis",
-"C & H (from \"Wuthering Heights\" Original Motion Picture Score)",
+"I Will Wait for You (from \"Wuthering Heights\" Original Motion Picture Score)",
 "CO",
 "2026-02-12"
 ],
@@ -116,20 +116,10 @@
 "호프",
 2026,
 "Hope (2026 film)",
-"Akano",
-"Hope (From \"One Piece\")",
+"Michael Abels",
+"Hope",
 "CO",
 "2026-05-17"
-],
-[
-"Colony",
-"군체",
-2026,
-"Colony (2026 film)",
-"Vishal Bhardwaj, Madhubanti Bagchi, Javed Ali & Gulzar",
-"Aashiqon Ki Colony (From \"O' Romeo\")",
-"CO",
-"2026-05-15"
 ],
 [
 "The King's Warden",
