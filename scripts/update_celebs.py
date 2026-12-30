@@ -50,7 +50,7 @@ KINDS = [
     (r"트위드 ?(재킷|자켓)", "outer"), (r"트렌치 ?코트|트렌치", "coat"), (r"레더 ?(재킷|자켓)|가죽 ?(재킷|자켓)|라이더 ?재킷", "outer"),
     (r"블레이저", "outer"), (r"재킷|자켓|점퍼|블루종|봄버", "outer"), (r"패딩|다운 ?재킷|푸퍼", "down"), (r"코트", "coat"),
     (r"가디건|카디건", "cardigan"), (r"니트|스웨터", "knit"), (r"후드|후디", "hood"), (r"셔츠|블라우스", "shirt"), (r"티셔츠|맨투맨|탑|베스트", "top"),
-    (r"원피스|드레스", "dress"), (r"스커트|치마", "skirt"), (r"청바지|데님 ?팬츠|진(?=\s|$)|팬츠|바지|슬랙스|쇼츠", "pants"),
+    (r"원피스|드레스", "dress"), (r"스커트|치마", "skirt"), (r"청바지|데님 ?팬츠|(?<![가-힣])진(?=\s|$)|팬츠|바지|슬랙스|쇼츠", "pants"),
     (r"숄더백|토트백|크로스백|호보백|미니백|버킷백|클러치|백팩|가방|(?<=\s)백(?=\s|$)", "bag"),
     (r"스니커즈|운동화|로퍼|부츠|힐|샌들|플랫|메리제인|슬리퍼|뮬|구두", "shoes"),
     (r"선글라스|안경|아이웨어", "eyewear"), (r"볼캡|모자|비니|버킷햇|베레모", "hat"),
@@ -106,14 +106,28 @@ def parse(title, name):
         return None
     # 셀럽 이름이 브랜드 이름에 들어 있는 경우(예: 자크뮈스) 그 브랜드는 빼요
     brands = [b for b in brands if name.replace(" ", "") not in b.replace(" ", "")] or brands
+    # 브랜드 바로 뒤에 나오는 아이템을 우선 (예: "프라다 ... 스니커즈")
+    bpos = min(m.start() for r, n in BRANDS if n == brands[0] for m in [r.search(title)] if m)
+    best = None
     for re_, ck in KINDS:
-        m = re_.search(title)
-        if not m:
-            continue
-        mods = [w for w in (m.group(1) or "").split() if not STOP_MOD.match(w) and not PARTICLE.search(w) and not any(r.search(w) for r, _ in BRANDS) and name not in w]
-        item = " ".join(mods[-1:] + [m.group(2)]).strip()
-        return brands[0], item, ck
-    return None
+        for m in re_.finditer(title):
+            if m.start(2) < bpos:
+                continue
+            if best is None or m.start(2) < best[0].start(2):
+                best = (m, ck)
+            break
+    if not best:
+        for re_, ck in KINDS:
+            m = re_.search(title)
+            if m:
+                best = (m, ck)
+                break
+    if not best:
+        return None
+    m, ck = best
+    mods = [w for w in (m.group(1) or "").split() if not STOP_MOD.match(w) and not PARTICLE.search(w) and not any(r.search(w) for r, _ in BRANDS) and name not in w]
+    item = " ".join(mods[-1:] + [m.group(2)]).strip()
+    return brands[0], item, ck
 
 
 def main():
